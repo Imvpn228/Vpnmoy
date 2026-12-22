@@ -1,2 +1,83 @@
 wwwvpn.txt
 vless://8344360f-0349-4784-a19f-33fd92e89389@172.64.80.1:443?encryption=none&type=grpc&security=tls&sni=sync.2ml.bid&fp=chrome&alpn=h2&serviceName=v3-direct&mode=gun#US-Optimized
+{
+  "log": {
+    "loglevel": "warning"
+  },
+  "inbounds": [
+    {
+      "tag": "socks-in",
+      "port": 10808,
+      "listen": "127.0.0.1",
+      "protocol": "socks",
+      "settings": {
+        "auth": "noauth",
+        "udp": true
+      }
+    }
+  ],
+  "outbounds": [
+    {
+      "tag": "US-Exit",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "172.64.80.1",
+            "port": 443,
+            "users": [
+              {
+                "id": "8344360f-0349-4784-a19f-33fd92e89389",
+                "encryption": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "grpc",
+        "security": "tls",
+        "tlsSettings": {
+          "serverName": "sync.2ml.bid",
+          "fingerprint": "chrome",
+          "alpn": ["h2"]
+        },
+        "grpcSettings": {
+          "serviceName": "v3-direct"
+        },
+        "sockopt": {
+          "dialerProxy": "RU-Bridge"
+        }
+      }
+    },
+    {
+      "tag": "RU-Bridge",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [
+          {
+            "address": "87.242.127.51",
+            "port": 12496,
+            "users": [
+              {
+                "id": "c17d8208-1cdc-44cb-a16d-4484a9356396",
+                "encryption": "none",
+                "flow": "xtls-rprx-vision"
+              }
+            ]
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": {
+          "serverName": "pl29.static-s3.org",
+          "fingerprint": "chrome",
+          "publicKey": "M4bIEFeV4wQZCKR19dbmDgDEoYQD0uXHKj9nfP4V7RQ",
+          "shortId": "8e9a2ce5d3aafcbd"
+        }
+      }
+    }
+  ]
+}
