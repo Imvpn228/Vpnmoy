@@ -1,1 +1,2 @@
 wwwvpn.txt
+vless://8344360f-0349-4784-a19f-33fd92e89389@172.64.80.1:443?encryption=none&type=grpc&security=tls&sni=sync.2ml.bid&fp=chrome&alpn=h2&serviceName=v3-direct&mode=gun#US-Optimized
